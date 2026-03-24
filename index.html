@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIS Extra Credit – Chapter 10: Software Project Management</title>
+  <style>
+    :root {
+      --bg: #eef7f6;
+      --card: rgba(255,255,255,0.9);
+      --text: #17312f;
+      --muted: #617775;
+      --line: rgba(33, 150, 136, 0.14);
+      --primary: #1f9d8b;
+      --primary-dark: #14665c;
+      --accent: #d3f2ec;
+      --shadow: 0 18px 40px rgba(20, 102, 92, 0.10);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(211, 242, 236, 0.88), transparent 30%),
+        radial-gradient(circle at top right, rgba(31, 157, 139, 0.10), transparent 25%),
+        linear-gradient(180deg, #fbfffe 0%, var(--bg) 52%, #e6f5f2 100%);
+      line-height: 1.65;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(251, 255, 254, 0.84);
+      border-bottom: 1px solid rgba(31, 157, 139, 0.10);
+    }
+
+    .topbar-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #5bc8b7);
+      color: white;
+      box-shadow: 0 10px 24px rgba(31, 157, 139, 0.24);
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(31, 157, 139, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 56px 0 28px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .side-card,
+    .section-card,
+    .quiz-card,
+    .source-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -30px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(211, 242, 236, 0.95), rgba(211, 242, 236, 0));
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(31, 157, 139, 0.10);
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 760px;
+      margin: 16px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #5bc8b7);
+      color: white;
+      box-shadow: 0 10px 24px rgba(31, 157, 139, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.78);
+      color: var(--primary-dark);
+      border: 1px solid var(--line);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .side-card {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .mini-stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(244,255,252,0.78));
+      border: 1px solid var(--line);
+    }
+
+    .mini-stat .label {
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .mini-stat .value {
+      margin-top: 6px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    main {
+      padding: 8px 0 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .section-card,
+    .quiz-card,
+    .source-card {
+      padding: 28px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      color: var(--primary-dark);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .overview-grid,
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .overview-item,
+    .term {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(244,255,252,0.82));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .term::before,
+    .overview-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), #8dded1);
+    }
+
+    .overview-item strong,
+    .term strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(31, 157, 139, 0.11), rgba(211, 242, 236, 0.35));
+      border: 1px solid rgba(31, 157, 139, 0.16);
+      font-weight: 700;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .quiz-question {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(241,252,249,0.78));
+    }
+
+    .quiz-question .scenario {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .quiz-question strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+
+    .quiz-question ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .quiz-question li { margin-bottom: 6px; }
+
+    .answer {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(20, 106, 63, 0.10);
+      color: #176540;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .explanation {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .source-list li { margin-bottom: 8px; }
+
+    @media (max-width: 900px) {
+      .hero-wrap,
+      .overview-grid,
+      .term-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card,
+      .section-card,
+      .quiz-card,
+      .source-card,
+      .side-card {
+        padding: 22px;
+      }
+
+      .nav-links a {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">MIS</div>
+        <div>Chapter 10 Study Guide</div>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#vocabulary">Vocabulary</a>
+        <a href="#connections">Why It Matters</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div class="hero-card">
+        <div class="eyebrow">Chapter 10 • Software Project Management</div>
+        <h1>Understand why software projects fail, how methodologies shape outcomes, and why requirements are everything.</h1>
+        <p>
+          This chapter focuses on systems development, requirements, project scope, resources, schedule, diseconomies of scale,
+          Brook's Law, waterfall versus agile, prototypes and wireframes, AI and LCNC, and why projects like Healthcare.gov failed and recovered.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#vocabulary">Review Concepts</a>
+          <a class="btn btn-secondary" href="#quiz">Take Practice Quiz</a>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <div class="mini-stat">
+          <div class="label">Main Idea</div>
+          <div class="value">Requirements drive project success</div>
+        </div>
+        <div class="mini-stat">
+          <div class="label">Big Risk</div>
+          <div class="value">Poor communication and scope creep</div>
+        </div>
+        <div class="mini-stat">
+          <div class="label">Best Reminder</div>
+          <div class="value">Adding people can make a late project even later</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <div class="container grid">
+      <section class="section-card" id="overview">
+        <h2>Chapter Overview</h2>
+        <p class="section-intro">
+          Chapter 10 explains that systems development is about much more than programming. Development involves all five IS components and requires business knowledge, project management skill, user involvement, and a strong grasp of requirements.
+        </p>
+        <div class="overview-grid">
+          <div class="overview-item">
+            <strong>Systems Development</strong>
+            The process of creating and maintaining information systems, including goals, requirements, people, data, and processes.
+          </div>
+          <div class="overview-item">
+            <strong>Triple Constraint</strong>
+            Projects must balance scope, resources, and schedule, and trade-offs are unavoidable.
+          </div>
+          <div class="overview-item">
+            <strong>Methodologies</strong>
+            Waterfall emphasizes upfront planning and sequence, while Agile emphasizes iterative delivery, speed, and flexibility.
+          </div>
+          <div class="overview-item">
+            <strong>Project Failure</strong>
+            Many failures come from unclear goals, weak leadership, changing requirements, poor communication, weak testing, and lack of accountability.
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="vocabulary">
+        <h2>Vocabulary and Key Concepts</h2>
+        <p class="section-intro">These are the Chapter 10 ideas most likely to show up in scenario-based questions.</p>
+
+        <div class="term-grid">
+          <div class="term">
+            <strong>Systems Analysis and Design</strong>
+            The process of creating and maintaining information systems, including defining goals, setting up the project, and determining requirements.
+          </div>
+          <div class="term">
+            <strong>Requirements</strong>
+            The detailed business and system needs that a project must satisfy. Users are responsible for ensuring these are complete and accurate.
+          </div>
+          <div class="term">
+            <strong>Scope</strong>
+            The set of features, tasks, and deliverables the project is expected to accomplish.
+          </div>
+          <div class="term">
+            <strong>Triple Constraint</strong>
+            The project management tradeoff among scope, resources, and schedule.
+          </div>
+          <div class="term">
+            <strong>Diseconomies of Scale</strong>
+            The idea that as development teams grow, the average contribution per worker can decrease because of coordination overhead.
+          </div>
+          <div class="term">
+            <strong>Brook's Law</strong>
+            The principle that adding more people to a late software project can make it even later.
+          </div>
+          <div class="term">
+            <strong>IDE</strong>
+            An integrated development environment that includes tools such as an editor, debugger, and compiler to help programmers write code.
+          </div>
+          <div class="term">
+            <strong>Compilation</strong>
+            Converting code written in a programming language into a form that a microprocessor can understand and execute.
+          </div>
+          <div class="term">
+            <strong>Interpreted / Scripting Language</strong>
+            A language that is interpreted within its application rather than compiled directly into machine-executable form.
+          </div>
+          <div class="term">
+            <strong>Waterfall Method</strong>
+            A relatively linear, sequential development method that emphasizes surfacing requirements up front and following a blueprint.
+          </div>
+          <div class="term">
+            <strong>Agile Method</strong>
+            An iterative development approach focused on frequent rollouts, constant improvement, flexibility, and smaller components.
+          </div>
+          <div class="term">
+            <strong>Prototype / Wireframe</strong>
+            A mock-up of part of a system that helps users evaluate requirements and communicate with developers.
+          </div>
+          <div class="term">
+            <strong>Low Code / No Code (LCNC)</strong>
+            Highly visual development tools that allow users to create systems with little to no coding, often with governance and security concerns.
+          </div>
+          <div class="term">
+            <strong>Scope Creep</strong>
+            Changing and increasing requirements during project development, often causing delays and overruns.
+          </div>
+          <div class="term">
+            <strong>User Responsibility for Requirements</strong>
+            The chapter's most important point: business users must own the requirements, manage scope creep, and define test conditions.</n          </div>
+        </div>
+
+        <div class="highlight">
+          Quick exam shortcut: software projects usually fail less because coding is impossible and more because requirements, communication, leadership, and project discipline break down.
+        </div>
+      </section>
+
+      <section class="section-card" id="connections">
+        <h2>Why These Ideas Matter</h2>
+        <p>
+          This chapter matters because future managers are not passive observers of software projects. The slides make it clear that users and managers have a central responsibility for defining requirements, participating in planning and reviews, testing the system, and helping guide scope.
+        </p>
+        <p>
+          It also matters because methodology and governance shape outcomes. Agile often works better than Waterfall in changing environments, prototypes improve communication, and strong leadership can rescue failing projects, as shown by the Healthcare.gov example.
+        </p>
+      </section>
+
+      <section class="quiz-card" id="quiz">
+        <h2>Chapter 10 Practice Quiz</h2>
+        <div class="quiz-list">
+          <div class="quiz-question">
+            <div class="scenario">A project team keeps building new features, but every department has a different idea of what the final system should do. Developers say they were never given one clear set of business needs, and managers keep changing requests without agreeing on priorities.</div>
+            <strong>1. Which issue is MOST directly causing the project trouble?</strong>
+            <ul>
+              <li>A. Too much compiled code</li>
+              <li>B. Weak requirements and scope management</li>
+              <li>C. Too much GUI design</li>
+              <li>D. Too many IDEs</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The chapter repeatedly emphasizes that determining and managing requirements is one of the hardest and most important parts of systems development. The scenario is really about unclear requirements and scope creep, not coding tools. That is why communication and user responsibility matter so much.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A late software project falls behind schedule, so executives respond by assigning several new employees to the team at once. Existing team members now spend even more time explaining the project, onboarding new workers, and coordinating tasks, and the delivery date slips further.</div>
+            <strong>2. Which concept BEST explains why the schedule got worse?</strong>
+            <ul>
+              <li>A. Platform lock-in</li>
+              <li>B. Brook's Law</li>
+              <li>C. Open standards</li>
+              <li>D. Freemium pricing</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: Brook's Law states that adding more people to a late software project can make it even later. The chapter connects this to diseconomies of scale and coordination costs. The other answers are unrelated concepts from different chapters.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A firm is building an app in a fast-changing environment where user needs keep evolving. Leadership wants a method that allows frequent releases, regular review, and constant improvement instead of trying to define every final requirement perfectly at the start.</div>
+            <strong>3. Which development method BEST fits this need?</strong>
+            <ul>
+              <li>A. Waterfall</li>
+              <li>B. Agile</li>
+              <li>C. Assembly language</li>
+              <li>D. Contract manufacturing</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: Agile is the iterative, flexible methodology designed for frequent rollouts and continuous improvement. Waterfall is more rigid and depends heavily on having precise requirements up front. The other answer choices are not methodologies that solve the problem described.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">Before committing to a full build, a design team shows users a mock-up of the interface using sample screens and example data. Users immediately point out missing features and confusing steps that had not come up in earlier meetings.</div>
+            <strong>4. Why are prototypes and wireframes so useful in this situation?</strong>
+            <ul>
+              <li>A. They replace the need for all testing later</li>
+              <li>B. They help users evaluate requirements in context and improve communication</li>
+              <li>C. They guarantee the software is nearly finished</li>
+              <li>D. They eliminate scope creep automatically</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The chapter says prototypes and wireframes help users evaluate requirements, test interfaces, and communicate better with developers. They do not mean the product is already complete, and they do not replace later testing. Their main benefit is making requirements more concrete and easier to discuss.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A large public website launches with terrible user experience, weak coordination, unclear authority, and no meaningful performance dashboard. A rescue team then arrives, establishes clear leadership, improves coordination, runs stand-up meetings, and starts using stronger reporting and priorities. Within months the project is functioning far better.</div>
+            <strong>5. Which lesson BEST fits this example?</strong>
+            <ul>
+              <li>A. Software projects fail only because of poor coding syntax</li>
+              <li>B. Strong leadership, coordination, and disciplined project management can rescue failing technology projects</li>
+              <li>C. Waterfall always outperforms Agile in crises</li>
+              <li>D. User requirements do not matter after launch</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The Healthcare.gov rescue example highlights how leadership, authority, coordination, reporting, and Agile-style stand-up practices helped turn around a failing project. The chapter makes clear that project failure is usually about far more than syntax or coding alone. The strongest lesson is the value of management discipline and accountability.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="source-card" id="sources">
+        <h2>Sources</h2>
+        <ul class="source-list">
+          <li>Course slides: <em>Software Project Management</em>.</li>
+          <li>Topics include requirements, triple constraint, Brook's Law, waterfall vs. agile, prototypes, LCNC, project failure causes, and Healthcare.gov.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
